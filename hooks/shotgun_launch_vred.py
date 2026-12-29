@@ -41,7 +41,7 @@ class LaunchWithVRED(HookBaseClass):
 
         # modify the current environment to have all the mandatory information when launching the executable
         os.environ.update(launch_info.environment)
-        os.environ["SGTK_CONTEXT"] = sgtk.context.serialize(context)
+        os.environ["SGTK_CONTEXT"] = context.serialize(use_json=True)
 
         # prepare the command to launch VRED Presenter with the right arguments
         cmd = f'start /B "App" "{launch_info.path}" {launch_info.args} {path}'
